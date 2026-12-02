@@ -1,4 +1,4 @@
-﻿from typing import List, Dict, Any
+from typing import List, Dict, Any
 
 from models import Action
 
@@ -24,8 +24,10 @@ class InMemoryDB:
         return len(self._records)
 
     def find_by_plate(self, plate: str) -> List[Dict[str, Any]]:
-        plate = plate.upper().strip()
-        return [r for r in self._records if r.get("plate") == plate]
+        if not plate or not isinstance(plate, str):
+            return []
+        normalized = plate.upper().strip()
+        return [r for r in self._records if r.get("plate") == normalized]
 
     def print_all(self) -> None:
         if not self._records:

@@ -1,4 +1,4 @@
-﻿from datetime import datetime
+from datetime import datetime
 from dataclasses import dataclass
 from typing import Dict, Any
 
@@ -8,13 +8,13 @@ from validators import (
     validate_employee_id,
 )
 
+
 @dataclass
 class Action:
     date: datetime
     plate: str
 
     def __post_init__(self):
-        raise SystemError()
         if not isinstance(self.date, datetime):
             raise ValueError("error: date")
         if not validate_plate(self.plate):

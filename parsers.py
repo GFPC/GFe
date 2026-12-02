@@ -1,4 +1,3 @@
-﻿
 from typing import List, Optional
 
 from models import Action, StudentAction, EmployeeAction
@@ -9,45 +8,38 @@ FIELD_SEPARATOR = ";"
 
 
 def parse_line(line: str) -> Optional[Action]:
-    line = line.strip()
-    if not line or line.startswith("#"):
+    if not isinstance(line, str):
         return None
 
-    parts = [p.strip() for p in line.split(FIELD_SEPARATOR)]
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
+        return None
 
+    parts = [p.strip() for p in stripped.split(FIELD_SEPARATOR)]
+    date = validate_date(parts[0]) if len(parts) in (2, 3, 4) else None
+    if date is None:
+        return None
+
+    result: Optional[Action] = None
     try:
         if len(parts) == 2:
-            date = validate_date(parts[0])
-            if date is None:
-                return None
-            return Action(date=date, plate=parts[1])
-
+            result = Action(date=date, plate=parts[1])
         elif len(parts) == 3:
-            date = validate_date(parts[0])
-            if date is None:
-                return None
-            return StudentAction(
+            result = StudentAction(
                 date=date,
                 plate=parts[1],
                 student_id=parts[2],
             )
-
-        elif len(parts) == 4:
-            date = validate_date(parts[0])
-            if date is None:
-                return None
-            return EmployeeAction(
+        else:
+            result = EmployeeAction(
                 date=date,
                 plate=parts[1],
                 employee_id=parts[2],
                 department=parts[3],
             )
-
-        else:
-            return None
-
     except ValueError:
         return None
+    return result
 
 
 def parse_file(filepath: str) -> List[Action]:

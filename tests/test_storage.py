@@ -21,6 +21,8 @@ def test_db_find_by_plate(db, sample_action, sample_student_action):
 
     not_found = db.find_by_plate("О000ОО00")
     assert not_found == []
+    assert db.find_by_plate("") == []
+    assert db.find_by_plate(None) == []
 
 
 def test_db_clear(db, sample_action):
